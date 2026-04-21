@@ -1,0 +1,19 @@
+project_id = "vfifhcvxavhkearroqzl"
+
+[functions.traffic-chat]
+verify_jwt = false
+
+[functions.geocode]
+verify_jwt = false
+
+[functions.tomtom-routing]
+verify_jwt = false
+
+[functions.nearby-places]
+verify_jwt = false
+
+[functions.tomtom-traffic-flow]
+verify_jwt = false
+
+[functions.log-traffic-data]
+verify_jwt = false

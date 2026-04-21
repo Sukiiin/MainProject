@@ -1,0 +1,575 @@
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Semantic Tokens - Light Mode */
+    --bg-primary: 210 20% 97%;
+    /* Main background */
+    --bg-elevated: 0 0% 100%;
+    /* Panels, Cards */
+    --text-primary: 222 47% 11%;
+    /* Main headings */
+    --text-secondary: 215 20% 45%;
+    /* Subtitles */
+    --accent-primary: 187 85% 43%;
+    /* Brand color */
+
+    --border-subtle: 220 13% 91%;
+    /* Subtle borders (HSL: Gray-200 approx) */
+    --shadow-soft: 0 8px 32px -4px rgba(0, 0, 0, 0.08), 0 2px 8px -2px rgba(0, 0, 0, 0.04);
+    /* Soft premium shadow */
+
+    /* Traffic colors */
+    --traffic-low: 141 73% 42%;
+    /* #1DB954 */
+    --traffic-medium: 43 100% 50%;
+    /* #FFB800 */
+    --traffic-high: 3 100% 59%;
+    /* #FF3B30 */
+
+    /* Legacy Shadcn mappings (to keep existing components working) */
+    --background: var(--bg-primary);
+    --foreground: var(--text-primary);
+
+    --card: var(--bg-elevated);
+    --card-foreground: var(--text-primary);
+
+    --popover: var(--bg-elevated);
+    --popover-foreground: var(--text-primary);
+
+    --primary: var(--accent-primary);
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 210 40% 96%;
+    --secondary-foreground: var(--text-primary);
+
+    --muted: 210 40% 94%;
+    --muted-foreground: var(--text-secondary);
+
+    --accent: 187 85% 43%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+
+    --div-border: 214 32% 91%;
+    --border: var(--div-border);
+    /* Backward compatibility */
+    --input: 214 32% 91%;
+    --ring: var(--accent-primary);
+
+    --radius: 0.75rem;
+
+    /* Custom gradients */
+    --gradient-primary: linear-gradient(135deg, hsl(187 85% 43%) 0%, hsl(200 85% 35%) 100%);
+    --gradient-card: linear-gradient(180deg, hsl(0 0% 100%) 0%, hsl(210 40% 98%) 100%);
+    --gradient-hero: linear-gradient(135deg, hsl(210 40% 98%) 0%, hsl(210 40% 96%) 100%);
+
+    /* Shadows */
+    --shadow-glow: 0 0 40px hsl(187 85% 43% / 0.15);
+    --shadow-card: var(--shadow-soft);
+    --shadow-floating: var(--shadow-soft);
+    /* Layer 2 Shadow */
+
+    /* Fonts */
+    --font-sans: 'Plus Jakarta Sans', system-ui, sans-serif;
+    --font-mono: 'JetBrains Mono', monospace;
+
+    --sidebar-background: 0 0% 98%;
+    --sidebar-foreground: 240 5.3% 26.1%;
+    --sidebar-primary: 240 5.9% 10%;
+    --sidebar-primary-foreground: 0 0% 98%;
+    --sidebar-accent: 240 4.8% 95.9%;
+    --sidebar-accent-foreground: 240 5.9% 10%;
+    --sidebar-border: 220 13% 91%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+
+  .dark {
+    /* Semantic Tokens - Dark Mode */
+    --bg-primary: 222 47% 6%;
+    --bg-elevated: 222 47% 10%;
+    /* Slightly lighter than bg-primary */
+    --text-primary: 210 40% 98%;
+    --text-secondary: 215 20% 65%;
+    --accent-primary: 187 85% 53%;
+
+    --border-subtle: 217 33% 17%;
+    /* Dark mode border (input/card border) */
+    --shadow-soft: 0 10px 40px -10px rgba(0, 0, 0, 0.5);
+    /* Darker, softer shadow for dark mode */
+
+    /* Mappings */
+    --background: var(--bg-primary);
+    --foreground: var(--text-primary);
+
+    --card: var(--bg-elevated);
+    --card-foreground: var(--text-primary);
+
+    --popover: 222 47% 10%;
+    --popover-foreground: var(--text-primary);
+
+    --primary: var(--accent-primary);
+    --primary-foreground: 222 47% 6%;
+
+    --secondary: 222 47% 14%;
+    --secondary-foreground: var(--text-primary);
+
+    --muted: 222 30% 18%;
+    --muted-foreground: var(--text-secondary);
+
+    --accent: 187 85% 53%;
+    --accent-foreground: 222 47% 6%;
+
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 210 40% 98%;
+
+    --div-border: 222 30% 18%;
+    --border: var(--div-border);
+    --input: 222 30% 18%;
+    --ring: var(--accent-primary);
+
+    /* Dark mode gradients */
+    --gradient-primary: linear-gradient(135deg, hsl(187 85% 53%) 0%, hsl(200 85% 45%) 100%);
+    --gradient-card: linear-gradient(180deg, hsl(222 47% 10%) 0%, hsl(222 47% 8%) 100%);
+    --gradient-hero: linear-gradient(135deg, hsl(222 47% 8%) 0%, hsl(222 47% 4%) 100%);
+
+    /* Shadows */
+    --shadow-glow: 0 0 40px hsl(187 85% 53% / 0.15);
+    --shadow-card: var(--shadow-soft);
+
+    --sidebar-background: 240 5.9% 10%;
+    --sidebar-foreground: 240 4.8% 95.9%;
+    --sidebar-primary: 224.3 76.3% 48%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 240 3.7% 15.9%;
+    --sidebar-accent-foreground: 240 4.8% 95.9%;
+    --sidebar-border: 240 3.7% 15.9%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+
+    /* Re-declare traffic colors if needed, but they are same as root essentially */
+    /* If dark mode needs different traffic colors, override here. Otherwise inherit. */
+  }
+}
+
+@layer base {
+  * {
+    @apply border-[hsl(var(--div-border))];
+  }
+
+  html,
+  body,
+  #root {
+    @apply h-full;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased overflow-hidden;
+    font-family: var(--font-sans);
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    @apply font-semibold tracking-tight;
+  }
+
+  code,
+  pre {
+    font-family: var(--font-mono);
+  }
+}
+
+@layer components {
+  .traffic-indicator-low {
+    @apply bg-[hsl(var(--traffic-low))] shadow-[0_0_12px_hsl(var(--traffic-low)/0.5)];
+  }
+
+  .traffic-indicator-medium {
+    @apply bg-[hsl(var(--traffic-medium))] shadow-[0_0_12px_hsl(var(--traffic-medium)/0.5)];
+  }
+
+  .traffic-indicator-high {
+    @apply bg-[hsl(var(--traffic-high))] shadow-[0_0_12px_hsl(var(--traffic-high)/0.5)];
+  }
+
+  .glass-panel {
+    @apply bg-bg-elevated/80 backdrop-blur-md border border-subtle shadow-soft;
+  }
+
+  .glow-border {
+    @apply border border-primary/30 shadow-[0_0_20px_hsl(var(--primary)/0.1)];
+  }
+
+  .panel-floating {
+    @apply bg-bg-elevated rounded-[20px] shadow-soft border border-subtle;
+    /* transition: transform 0.2s ease, box-shadow 0.2s ease; */
+  }
+
+  .active-element {
+    @apply relative overflow-hidden;
+  }
+
+  .active-element::after {
+    content: '';
+    @apply absolute inset-0 opacity-0 transition-opacity duration-300 pointer-events-none;
+    background: radial-gradient(circle at center, hsl(var(--accent-primary) / 0.1) 0%, transparent 70%);
+  }
+
+  .active-element:active::after {
+    @apply opacity-100;
+  }
+}
+
+@layer utilities {
+  .text-gradient {
+    @apply bg-clip-text text-transparent;
+    background-image: var(--gradient-primary);
+  }
+
+  .animate-pulse-slow {
+    animation: pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  }
+
+  .animate-float {
+    animation: float 3s ease-in-out infinite;
+  }
+}
+
+@keyframes float {
+
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+/* Leaflet custom styles - Dark mode */
+.dark .leaflet-container {
+  background: hsl(222 47% 6%) !important;
+  font-family: var(--font-sans) !important;
+}
+
+.dark .leaflet-control-zoom a {
+  background: hsl(222 47% 10%) !important;
+  color: hsl(210 40% 98%) !important;
+  border: 1px solid hsl(222 30% 18%) !important;
+}
+
+.dark .leaflet-control-zoom a:hover {
+  background: hsl(222 47% 14%) !important;
+}
+
+.dark .leaflet-popup-content-wrapper {
+  background: hsl(222 47% 10%) !important;
+  color: hsl(210 40% 98%) !important;
+}
+
+.dark .leaflet-popup-tip {
+  background: hsl(222 47% 10%) !important;
+}
+
+/* Leaflet custom styles - Light mode */
+.leaflet-container {
+  background: hsl(var(--background)) !important;
+  font-family: var(--font-sans) !important;
+}
+
+.map-tiles-desaturated {
+  filter: saturate(0.6) contrast(0.95) brightness(1.02);
+}
+
+.leaflet-control-zoom {
+  border: none !important;
+  box-shadow: var(--shadow-card) !important;
+}
+
+.leaflet-control-zoom a {
+  background: hsl(0 0% 100%) !important;
+  color: hsl(222 47% 11%) !important;
+  border: 1px solid hsl(214 32% 91%) !important;
+}
+
+.leaflet-control-zoom a:hover {
+  background: hsl(210 40% 96%) !important;
+}
+
+.leaflet-popup-content-wrapper {
+  background: hsl(0 0% 100%) !important;
+  color: hsl(222 47% 11%) !important;
+  border-radius: 0.75rem !important;
+  box-shadow: var(--shadow-card) !important;
+}
+
+.leaflet-popup-tip {
+  background: hsl(0 0% 100%) !important;
+}
+
+.leaflet-routing-container {
+  display: none !important;
+}
+
+/* ============================================
+ * TRAFFIC SEGMENT VISUALIZATION (Google Maps style)
+ * Colored route segments showing traffic conditions
+ * ============================================ */
+
+/* Traffic segment polylines */
+.traffic-segment {
+  cursor: pointer;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: opacity 0.15s ease, stroke-width 0.2s ease;
+}
+
+/* Free-flow segments: no extra effects, clean rendering */
+path.traffic-free {
+  stroke-linecap: round;
+}
+
+/* Moderate traffic: subtle visual emphasis */
+path.traffic-moderate {
+  stroke-linecap: round;
+  filter: saturate(1.2);
+}
+
+/* Glow effect for heavy traffic — vivid red drop-shadow */
+path.traffic-heavy {
+  stroke-linecap: round;
+  filter: drop-shadow(0 0 6px rgba(255, 59, 48, 0.7)) drop-shadow(0 0 12px rgba(255, 59, 48, 0.35));
+}
+
+/* In dark mode, reduce the glow intensity to avoid harshness */
+.dark path.traffic-heavy {
+  filter: drop-shadow(0 0 4px rgba(255, 59, 48, 0.5)) drop-shadow(0 0 8px rgba(255, 59, 48, 0.2));
+}
+
+/* Traffic popup styling */
+.traffic-popup .leaflet-popup-content-wrapper {
+  padding: 0;
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.traffic-popup .leaflet-popup-content {
+  margin: 12px;
+  font-family: var(--font-sans);
+}
+
+.traffic-popup .leaflet-popup-tip {
+  background: white;
+}
+
+.dark .traffic-popup .leaflet-popup-content-wrapper {
+  background: hsl(222 47% 12%) !important;
+  border: 1px solid hsl(222 30% 20%) !important;
+}
+
+.dark .traffic-popup .leaflet-popup-tip {
+  background: hsl(222 47% 12%) !important;
+}
+
+/* Traffic tooltip styling (hover) */
+.traffic-tooltip {
+  background: hsl(var(--card)) !important;
+  border: 1px solid hsl(var(--border)) !important;
+  border-radius: 6px !important;
+  padding: 6px 10px !important;
+  font-family: var(--font-sans) !important;
+}
+
+.traffic-tooltip::before {
+  border-top-color: hsl(var(--card)) !important;
+}
+
+.dark .traffic-tooltip {
+  background: hsl(222 47% 14%) !important;
+  border-color: hsl(222 30% 22%) !important;
+}
+
+.dark .traffic-tooltip::before {
+  border-top-color: hsl(222 47% 14%) !important;
+}
+
+/* Ensure traffic segments appear above base route polylines */
+.leaflet-overlay-pane .traffic-segment {
+  z-index: 500 !important;
+}
+
+/* Traffic segment hover effect */
+.traffic-segment:hover {
+  filter: brightness(1.1);
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: hsl(var(--secondary));
+}
+
+::-webkit-scrollbar-thumb {
+  background: hsl(var(--muted-foreground) / 0.3);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: hsl(var(--muted-foreground) / 0.5);
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: hsl(222 47% 8%);
+}
+
+::-webkit-scrollbar-thumb {
+  background: hsl(222 30% 25%);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: hsl(222 30% 35%);
+}
+
+/* ============================================
+ * HOTSPOT HIGHLIGHT PULSE (triggered from chat)
+ * Expanding ring animation on the map
+ * ============================================ */
+.hotspot-highlight-pulse {
+  pointer-events: none;
+}
+
+.hotspot-highlight-ring {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  border: 3px solid hsl(var(--accent-primary));
+  animation: hotspot-ring-expand 1.5s ease-out infinite;
+  box-shadow: 0 0 12px hsl(var(--accent-primary) / 0.4);
+}
+
+@keyframes hotspot-ring-expand {
+  0% {
+    transform: scale(0.5);
+    opacity: 1;
+  }
+
+  100% {
+    transform: scale(2);
+    opacity: 0;
+  }
+}
+
+/* Clickable hotspot chip in chat messages */
+.hotspot-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 1px 8px;
+  border-radius: 9999px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  cursor: pointer;
+  background: hsl(var(--accent-primary) / 0.12);
+  color: hsl(var(--accent-primary));
+  transition: background 0.2s ease, transform 0.1s ease;
+  vertical-align: baseline;
+}
+
+.hotspot-chip:hover {
+  background: hsl(var(--accent-primary) / 0.22);
+  transform: scale(1.05);
+}
+
+/* ============================================
+ * ROUTE PATH DRAWING ANIMATION
+ * Smooth stroke-dashoffset reveal on polylines
+ * ============================================ */
+.route-selected-inner path,
+.route-selected-outer path {
+  animation: route-draw 1s ease-out forwards;
+}
+
+.route-alternative path {
+  animation: route-draw 0.8s ease-out forwards;
+}
+
+@keyframes route-draw {
+  from {
+    stroke-dasharray: 2000;
+    stroke-dashoffset: 2000;
+  }
+
+  to {
+    stroke-dasharray: 2000;
+    stroke-dashoffset: 0;
+  }
+}
+
+/* ============================================
+ * ENHANCED HOTSPOT PING
+ * Concentric ring pulse on map markers
+ * ============================================ */
+.hotspot-ping-ring {
+  animation: hotspot-ping 2s cubic-bezier(0, 0, 0.2, 1) infinite;
+}
+
+@keyframes hotspot-ping {
+  0% {
+    transform: scale(1);
+    opacity: 0.5;
+  }
+
+  50% {
+    transform: scale(1.8);
+    opacity: 0.2;
+  }
+
+  100% {
+    transform: scale(2.2);
+    opacity: 0;
+  }
+}
+
+/* ============================================
+ * STREAMING AI CURSOR
+ * Blinking bar at end of typewriter text
+ * ============================================ */
+.streaming-cursor::after {
+  content: '▎';
+  display: inline;
+  animation: cursor-blink 0.8s step-end infinite;
+  color: hsl(var(--accent-primary));
+  font-weight: 300;
+}
+
+@keyframes cursor-blink {
+
+  0%,
+  100% {
+    opacity: 1;
+  }
+
+  50% {
+    opacity: 0;
+  }
+}
